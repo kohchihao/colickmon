@@ -1,63 +1,83 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useRef, useState } from "react";
+import { Nunito } from "next/font/google";
+import type { CardState } from "@/lib/types";
+import { INITIAL_STATE } from "@/lib/defaults";
+import { randomiseCard } from "@/lib/randomise";
+import { CardPreview } from "@/components/CardPreview";
+import { CardForm } from "@/components/CardForm";
+import { DownloadButton } from "@/components/DownloadButton";
+import { Button } from "@/components/ui/button";
+
+const nunito = Nunito({
+  subsets: ["latin"],
+  weight: ["400", "700", "900"],
+});
+
+export default function Page() {
+  const [card, setCard] = useState<CardState>(INITIAL_STATE);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  const patch = (p: Partial<CardState>) =>
+    setCard((prev) => ({ ...prev, ...p }));
+
+  const handleRandomise = () => {
+    setCard((prev) => ({
+      ...randomiseCard(),
+      photoDataUrl: prev.photoDataUrl,
+    }));
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <header className="bg-white border-b border-gray-200 px-4 py-3 sticky top-0 z-10">
+        <div className="max-w-5xl mx-auto flex items-center justify-between">
+          <div>
+            <h1 className="font-black text-lg tracking-tight text-gray-900">
+              ColickMon Card Maker
+            </h1>
+            <p className="text-[11px] text-muted-foreground hidden sm:block">
+              Create Pokémon-style cards of your colleagues
+            </p>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setCard(INITIAL_STATE)}
+          >
+            Reset
+          </Button>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+      </header>
+
+      {/* Main layout */}
+      <main className="max-w-5xl mx-auto px-4 py-6">
+        <div className="lg:grid lg:grid-cols-[1fr_360px] lg:gap-8 lg:items-start">
+          {/* Preview panel — top on mobile, sticky on desktop */}
+          <div className="order-1 lg:order-2 lg:sticky lg:top-[73px] flex flex-col items-center gap-4 mb-6 lg:mb-0">
+            <CardPreview
+              card={card}
+              previewRef={cardRef}
+              fontFamily={nunito.style.fontFamily}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <div className="w-full max-w-[320px] space-y-2">
+              <DownloadButton targetRef={cardRef} cardName={card.name} />
+              <Button
+                variant="outline"
+                className="w-full"
+                onClick={handleRandomise}
+              >
+                Randomise ✦
+              </Button>
+            </div>
+          </div>
+
+          {/* Form panel — below preview on mobile */}
+          <div className="order-2 lg:order-1">
+            <CardForm card={card} onChange={patch} />
+          </div>
         </div>
       </main>
     </div>

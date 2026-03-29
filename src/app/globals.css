@@ -128,3 +128,108 @@
     @apply font-sans;
   }
 }
+
+/* ============================================================
+   POKÉMON CARD — TYPE COLOUR SYSTEM
+   Applied via data-type attribute on the card root element.
+   html2canvas reads computed styles, so CSS vars work correctly.
+   ============================================================ */
+
+[data-type="fire"]      { --type-accent: #FF6B35; --type-bg: #FFF3EE; --type-text: #7A2000; }
+[data-type="water"]     { --type-accent: #4A9EFF; --type-bg: #EEF6FF; --type-text: #003880; }
+[data-type="grass"]     { --type-accent: #4CAF50; --type-bg: #F0FAF0; --type-text: #1B5E20; }
+[data-type="lightning"] { --type-accent: #FFD700; --type-bg: #FFFDE7; --type-text: #5D4037; }
+[data-type="psychic"]   { --type-accent: #E91E8C; --type-bg: #FDE7F5; --type-text: #4A0030; }
+[data-type="normal"]    { --type-accent: #9E9E9E; --type-bg: #FAFAFA; --type-text: #212121; }
+[data-type="fighting"]  { --type-accent: #C0392B; --type-bg: #FFF0EE; --type-text: #5D1A1A; }
+[data-type="darkness"]  { --type-accent: #37474F; --type-bg: #ECEFF1; --type-text: #0D1117; }
+
+.energy-dot   { background-color: var(--type-accent); }
+.type-badge   { background-color: var(--type-accent); color: white; }
+.skill-damage { color: var(--type-accent); }
+.card-flavour-strip { background-color: var(--type-bg); color: var(--type-text); }
+
+/* ============================================================
+   POKÉMON CARD — FRAME CLASSES
+   Must live in globals.css (not CSS Modules) so html2canvas
+   can find them by walking document.styleSheets.
+   ============================================================ */
+
+.card-frame {
+  border-radius: 16px;
+  padding: 8px;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.frame-classic {
+  background: linear-gradient(145deg, #F5C542 0%, #E8A000 40%, #F5C542 60%, #FFE680 100%);
+  border: 3px solid #B8860B;
+  box-shadow: 0 4px 20px rgba(184, 134, 11, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.frame-gold-rare {
+  background: linear-gradient(135deg, #BFA15A 0%, #F0D060 25%, #C8973A 50%, #F5E070 75%, #BFA15A 100%);
+  border: 3px solid #8B6914;
+  box-shadow: 0 4px 30px rgba(191, 161, 90, 0.6), 0 0 15px rgba(240, 208, 96, 0.4);
+}
+
+.frame-dark-matter {
+  background: radial-gradient(ellipse at 20% 30%, #2D1B69 0%, #0D0D2B 50%, #1A0A3D 100%);
+  border: 3px solid #6B35A0;
+  box-shadow: 0 4px 30px rgba(107, 53, 160, 0.7), 0 0 20px rgba(107, 53, 160, 0.3);
+}
+
+.frame-holo-prism {
+  background: linear-gradient(
+    135deg,
+    hsl(0, 100%, 65%) 0%,
+    hsl(60, 100%, 65%) 16%,
+    hsl(120, 100%, 55%) 33%,
+    hsl(180, 100%, 55%) 50%,
+    hsl(240, 100%, 65%) 66%,
+    hsl(300, 100%, 65%) 83%,
+    hsl(360, 100%, 65%) 100%
+  );
+  border: 3px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 30px rgba(255, 255, 255, 0.5);
+}
+
+.frame-holo-prism::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 60%
+  );
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.frame-mossy {
+  background: linear-gradient(145deg, #2D5A1B 0%, #4A7C35 30%, #3D6B28 60%, #5A8C42 100%);
+  border: 3px solid #1A3D0A;
+  box-shadow: 0 4px 20px rgba(45, 90, 27, 0.5);
+}
+
+.frame-sakura {
+  background: linear-gradient(145deg, #FFB7C5 0%, #FF8FAB 35%, #FFD1DC 65%, #FFB7C5 100%);
+  border: 3px solid #E0607A;
+  box-shadow: 0 4px 20px rgba(224, 96, 122, 0.4);
+}
+
+.frame-desert {
+  background: linear-gradient(145deg, #D4A96A 0%, #C49A50 40%, #E8C080 70%, #D4A96A 100%);
+  border: 3px solid #8B6520;
+  box-shadow: 0 4px 20px rgba(139, 101, 32, 0.4);
+}
+
+.frame-ocean {
+  background: linear-gradient(145deg, #006994 0%, #004B6B 40%, #008BB0 70%, #005880 100%);
+  border: 3px solid #003A52;
+  box-shadow: 0 4px 20px rgba(0, 75, 107, 0.6);
+}

@@ -6,7 +6,8 @@
       "Bash(npx create-next-app:*)",
       "Bash(npx shadcn@latest --help)",
       "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(''''version:'''', d.get\\(''''version''''\\)\\); print\\(''''types:'''', d.get\\(''''types'''',''''none''''\\)\\); print\\(''''main:'''', d.get\\(''''main'''',''''none''''\\)\\)\")",
-      "Bash(npx create-next-app@latest . --typescript --tailwind --app --src-dir --eslint --import-alias \"@/*\" --use-npm --yes)"
+      "Bash(npx create-next-app@latest . --typescript --tailwind --app --src-dir --eslint --import-alias \"@/*\" --use-npm --yes)",
+      "Bash(npm run:*)"
     ]
   }
 }
