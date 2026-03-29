@@ -70,14 +70,14 @@ function SkillEditor({ skill, index, onChange }: SkillEditorProps) {
         <div className="w-24">
           <Label className="mb-1 block text-sm">Suffix</Label>
           <Select
-            value={skill.damageSuffix}
-            onValueChange={(v) => set({ damageSuffix: v as Skill["damageSuffix"] })}
+            value={skill.damageSuffix === "" ? "__none__" : skill.damageSuffix}
+            onValueChange={(v) => set({ damageSuffix: (v === "__none__" ? "" : v) as Skill["damageSuffix"] })}
           >
             <SelectTrigger>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">None</SelectItem>
+              <SelectItem value="__none__">None</SelectItem>
               <SelectItem value="+">+</SelectItem>
               <SelectItem value="×">×</SelectItem>
               <SelectItem value="-">-</SelectItem>
