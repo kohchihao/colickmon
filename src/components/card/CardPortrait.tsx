@@ -1,15 +1,17 @@
 interface CardPortraitProps {
   photoDataUrl: string | null;
+  textColor: string;
 }
 
-export function CardPortrait({ photoDataUrl }: CardPortraitProps) {
+export function CardPortrait({ photoDataUrl, textColor }: CardPortraitProps) {
   return (
     <div
-      className="mx-2.5 shrink-0 rounded-md overflow-hidden bg-gray-200"
+      className="mx-2.5 shrink-0 rounded-md overflow-hidden"
       style={{
-        height: 170,
+        height: 160,
         border: "2px solid rgba(0,0,0,0.15)",
         boxShadow: "inset 0 1px 3px rgba(0,0,0,0.15)",
+        background: "rgba(0,0,0,0.06)",
       }}
     >
       {photoDataUrl ? (
@@ -20,10 +22,10 @@ export function CardPortrait({ photoDataUrl }: CardPortraitProps) {
           style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
         />
       ) : (
-        <div className="w-full h-full flex flex-col items-center justify-center gap-1 text-gray-400">
+        <div className="w-full h-full flex flex-col items-center justify-center gap-1" style={{ color: textColor, opacity: 0.4 }}>
           <svg
-            width="40"
-            height="40"
+            width="36"
+            height="36"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"

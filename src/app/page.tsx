@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Nunito } from "next/font/google";
+import { Nunito, Bangers } from "next/font/google";
 import type { CardState } from "@/lib/types";
 import { INITIAL_STATE } from "@/lib/defaults";
 import { randomiseCard } from "@/lib/randomise";
@@ -13,6 +13,11 @@ import { Button } from "@/components/ui/button";
 const nunito = Nunito({
   subsets: ["latin"],
   weight: ["400", "700", "900"],
+});
+
+const bangers = Bangers({
+  subsets: ["latin"],
+  weight: "400",
 });
 
 export default function Page() {
@@ -30,17 +35,64 @@ export default function Page() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
+      {/* Ambient background glow */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 overflow-hidden"
+        style={{ zIndex: 0 }}
+      >
+        <div
+          className="absolute rounded-full blur-3xl opacity-20"
+          style={{
+            width: 600,
+            height: 600,
+            top: "-10%",
+            left: "30%",
+            background: "radial-gradient(circle, #f59e0b 0%, transparent 70%)",
+          }}
+        />
+        <div
+          className="absolute rounded-full blur-3xl opacity-10"
+          style={{
+            width: 400,
+            height: 400,
+            bottom: "10%",
+            right: "5%",
+            background: "radial-gradient(circle, #3b82f6 0%, transparent 70%)",
+          }}
+        />
+      </div>
+
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 px-4 py-3 sticky top-0 z-10">
-        <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <div>
-            <h1 className="font-black text-lg tracking-tight text-gray-900">
-              ColickMon Card Maker
+      <header
+        className="sticky top-0 z-10 px-4 py-3 border-b"
+        style={{
+          background: "oklch(0.15 0.015 250 / 0.92)",
+          borderColor: "oklch(0.26 0.012 250)",
+          backdropFilter: "blur(12px)",
+          WebkitBackdropFilter: "blur(12px)",
+        }}
+      >
+        <div className="max-w-6xl mx-auto flex items-center justify-between">
+          <div className="flex items-baseline gap-3">
+            <h1
+              className="text-2xl tracking-wide"
+              style={{
+                fontFamily: bangers.style.fontFamily,
+                color: "#f59e0b",
+                letterSpacing: "0.08em",
+                textShadow: "0 0 20px rgba(245,158,11,0.4)",
+              }}
+            >
+              ColickMon
             </h1>
-            <p className="text-[11px] text-muted-foreground hidden sm:block">
-              Create Pokémon-style cards of your colleagues
-            </p>
+            <span
+              className="text-xs font-bold uppercase tracking-widest hidden sm:block"
+              style={{ color: "oklch(0.62 0.01 250)" }}
+            >
+              Card Maker
+            </span>
           </div>
           <Button
             variant="outline"
@@ -53,16 +105,40 @@ export default function Page() {
       </header>
 
       {/* Main layout */}
-      <main className="max-w-5xl mx-auto px-4 py-6">
-        <div className="lg:grid lg:grid-cols-[1fr_360px] lg:gap-8 lg:items-start">
-          {/* Preview panel — top on mobile, sticky on desktop */}
-          <div className="order-1 lg:order-2 lg:sticky lg:top-[73px] flex flex-col items-center gap-4 mb-6 lg:mb-0">
-            <CardPreview
-              card={card}
-              previewRef={cardRef}
-              fontFamily={nunito.style.fontFamily}
-            />
-            <div className="w-full max-w-[320px] space-y-2">
+      <main className="relative z-[1] max-w-6xl mx-auto px-4 md:px-8 py-8">
+        <div className="lg:grid lg:grid-cols-[300px_1fr] lg:gap-8 lg:items-start">
+
+          {/* Preview panel — left on desktop, top on mobile */}
+          <div className="lg:sticky lg:top-[65px] flex flex-col items-center gap-5 mb-8 lg:mb-0">
+            {/* Card spotlight */}
+            <div
+              className="relative flex flex-col items-center gap-4 w-full"
+            >
+              <div
+                className="absolute rounded-full blur-2xl opacity-30 pointer-events-none"
+                aria-hidden
+                style={{
+                  width: 280,
+                  height: 280,
+                  background: "radial-gradient(circle, #f59e0b 0%, transparent 70%)",
+                  top: "50%",
+                  left: "50%",
+                  transform: "translate(-50%, -50%)",
+                  zIndex: 0,
+                }}
+              />
+              <div className="relative z-[1]">
+                <CardPreview
+                  card={card}
+                  previewRef={cardRef}
+                  fontFamily={nunito.style.fontFamily}
+                  bangersFamily={bangers.style.fontFamily}
+                />
+              </div>
+            </div>
+
+            {/* Action buttons */}
+            <div className="w-full max-w-[300px] space-y-2">
               <DownloadButton targetRef={cardRef} cardName={card.name} />
               <Button
                 variant="outline"
@@ -74,10 +150,11 @@ export default function Page() {
             </div>
           </div>
 
-          {/* Form panel — below preview on mobile */}
-          <div className="order-2 lg:order-1">
+          {/* Form panel — right on desktop, below preview on mobile */}
+          <div>
             <CardForm card={card} onChange={patch} />
           </div>
+
         </div>
       </main>
     </div>

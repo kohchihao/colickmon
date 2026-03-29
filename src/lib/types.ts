@@ -40,6 +40,13 @@ export interface CardState {
 export interface FrameConfig {
   key: FrameKey;
   label: string;
-  cssClass: string;
+  outerBg: string;
+  cardBg: string;
+  headerBg: string;
+  innerBorderColor: string;
+  textColor: string;
+  subtitleColor: string;
+  isDark?: boolean;
+  isHolo?: boolean;
   thumbnailStyle: React.CSSProperties;
 }

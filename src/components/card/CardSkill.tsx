@@ -3,6 +3,9 @@ import type { Skill } from "@/lib/types";
 interface CardSkillProps {
   skill: Skill;
   index: number;
+  textColor: string;
+  subtitleColor: string;
+  bangersFamily?: string;
 }
 
 function getEnergyCount(damage: number): number {
@@ -12,7 +15,7 @@ function getEnergyCount(damage: number): number {
   return 3;
 }
 
-export function CardSkill({ skill, index }: CardSkillProps) {
+export function CardSkill({ skill, index, textColor, subtitleColor, bangersFamily }: CardSkillProps) {
   const energyCount = getEnergyCount(skill.damage);
   const damageDisplay =
     skill.damage > 0 ? `${skill.damage}${skill.damageSuffix}` : "—";
@@ -34,15 +37,25 @@ export function CardSkill({ skill, index }: CardSkillProps) {
             />
           ))}
         </div>
-        <span className="font-black text-[11px] flex-1 truncate text-gray-800">
+        <span
+          className="text-[11px] flex-1 truncate"
+          style={{ color: textColor, fontWeight: 900 }}
+        >
           {skill.name || `Skill ${index + 1}`}
         </span>
-        <span className="skill-damage font-black text-lg leading-none tabular-nums shrink-0">
+        <span
+          className="skill-damage text-lg leading-none tabular-nums shrink-0"
+          style={{
+            fontFamily: bangersFamily ?? "inherit",
+            fontWeight: bangersFamily ? 400 : 900,
+            letterSpacing: "0.03em",
+          }}
+        >
           {damageDisplay}
         </span>
       </div>
       {skill.subtitle && (
-        <p className="text-[9px] text-gray-500 leading-tight mt-0.5 pl-5">
+        <p className="text-[9px] leading-tight mt-0.5 pl-5" style={{ color: subtitleColor }}>
           {skill.subtitle}
         </p>
       )}
