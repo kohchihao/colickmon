@@ -6,12 +6,10 @@ interface CardPortraitProps {
 export function CardPortrait({ photoDataUrl, textColor }: CardPortraitProps) {
   return (
     <div
-      className="mx-2.5 shrink-0 rounded-md overflow-hidden"
+      className="shrink-0 overflow-hidden"
       style={{
-        height: 160,
-        border: "2px solid rgba(0,0,0,0.15)",
-        boxShadow: "inset 0 1px 3px rgba(0,0,0,0.15)",
-        background: "rgba(0,0,0,0.06)",
+        height: 200,
+        background: 'rgba(0,0,0,0.06)',
       }}
     >
       {photoDataUrl ? (
@@ -19,10 +17,18 @@ export function CardPortrait({ photoDataUrl, textColor }: CardPortraitProps) {
         <img
           src={photoDataUrl}
           alt="Card portrait"
-          style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            display: 'block',
+          }}
         />
       ) : (
-        <div className="w-full h-full flex flex-col items-center justify-center gap-1" style={{ color: textColor, opacity: 0.4 }}>
+        <div
+          className="w-full h-full flex flex-col items-center justify-center gap-1"
+          style={{ color: textColor, opacity: 0.4 }}
+        >
           <svg
             width="36"
             height="36"
